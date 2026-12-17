@@ -6,4 +6,5 @@
 __pycache__/*
 *.py[cod]
 
-data/*
+data/raw/pdfs/*.pdf
+chroma_db/

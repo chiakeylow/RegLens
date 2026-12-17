@@ -1,0 +1,107 @@
+# Machine-readable source list for RegLens. Read by src/ingest/download.py.
+# Keep in sync with SOURCES.md (the human-readable version).
+#
+# Fields
+#   id            Short unique ID. Used in chunk metadata, citations and the golden set.
+#   pdf_url       Direct PDF link. null means download manually from page_url.
+#   pdf_url_note  seen = found in MAS search results; verify = open it before trusting it.
+#   sha256        Fill in after the first download, to detect silent updates.
+#
+# Last checked: 2026-12-16
+
+documents:
+  - id: mas-trm-guidelines
+    title: Guidelines on Risk Management Practices - Technology Risk (TRM Guidelines)
+    publisher: MAS
+    doc_type: guidelines
+    legally_binding: false
+    version_date: "2021-01-18"
+    page_url: "https://www.mas.gov.sg/regulation/guidelines/technology-risk-management-guidelines"
+    pdf_url: "https://www.mas.gov.sg/-/media/MAS/Regulations-and-Financial-Stability/Regulatory-and-Supervisory-Framework/Risk-Management/TRM-Guidelines-18-January-2021.pdf"
+    pdf_url_note: "Direct PDF link from the MAS page."
+    filename: mas-trm-guidelines.pdf
+    sha256: null
+
+  - id: mas-fsm-n05
+    title: "Notice FSM-N05: Technology Risk Management (banks)"
+    publisher: MAS
+    doc_type: notice
+    legally_binding: true
+    version_date: "2024-05-10"   # effective date; check for amendments (consultation Jun 2026)
+    page_url: "https://www.mas.gov.sg/regulation/cyber-security"
+    pdf_url: "https://www.mas.gov.sg/-/media/mas-media-library/regulation/notices/trpd/notice-fsm-n05/mas-notice-fsm-n05.pdf?sc_lang=en"
+    pdf_url_note: "Not found. Open page_url, find the banks row under Technology Risk Management Notices."
+    filename: mas-fsm-n05.pdf
+    sha256: null
+
+  - id: mas-fsm-n06
+    title: "Notice FSM-N06: Cyber Hygiene (banks)"
+    publisher: MAS
+    doc_type: notice
+    legally_binding: true
+    version_date: "2024-05-09"   # issued 9 May 2024, effective 10 May 2024
+    page_url: "https://www.mas.gov.sg/regulation/cyber-security"
+    pdf_url: "https://www.mas.gov.sg/-/media/mas-media-library/regulation/notices/trpd/notice-fsm-n06/mas-notice-fsm-n06.pdf?sc_lang=en"
+    pdf_url_note: seen
+    filename: mas-fsm-n06.pdf
+    sha256: null
+
+  - id: mas-faq-cyber-hygiene
+    title: "FAQ: Notice on Cyber Hygiene"
+    publisher: MAS
+    doc_type: faq
+    legally_binding: false
+    version_date: null           # check the document for its date
+    page_url: "https://www.mas.gov.sg/regulation/cyber-security"
+    pdf_url: "https://www.mas.gov.sg/-/media/mas-media-library/regulation/faqs/trpd/faqs---notice-on-cyber-hygiene/faq---notice-on-cyber-hygiene.pdf"
+    pdf_url_note: seen
+    filename: mas-faq-cyber-hygiene.pdf
+    sha256: null
+
+  - id: mas-outsourcing-banks
+    title: Guidelines on Outsourcing (Banks)
+    publisher: MAS
+    doc_type: guidelines
+    legally_binding: false
+    version_date: "2023-12-11"   # dated 11 Dec 2023, effective 11 Dec 2024; check for later revisions
+    page_url: "https://www.mas.gov.sg/regulation/guidelines/guidelines-on-outsourcing-banks"
+    pdf_url: "https://www.mas.gov.sg/-/media/mas-media-library/regulation/guidelines/bd/guidelines-on-outsourcing/guidelines-on-outsourcing-banks.pdf"
+    pdf_url_note: "verify (referenced inside a MAS FAQ)"
+    filename: mas-outsourcing-banks.pdf
+    sha256: null
+
+  - id: mas-notice-658
+    title: "Notice 658: Management of Outsourced Relevant Services (banks)"
+    publisher: MAS
+    doc_type: notice
+    legally_binding: true
+    version_date: "2023-12-11"   # effective 11 Dec 2024; check for March 2025 revision
+    page_url: "https://www.mas.gov.sg/regulation/notices/notice-658"
+    pdf_url: "https://www.mas.gov.sg/-/media/mas-media-library/regulation/notices/bd/notice-658/mas-notice-658---4.pdf"
+    pdf_url_note: "Direct PDF link from the MAS page."
+    filename: mas-notice-658.pdf
+    sha256: null
+
+  - id: mas-faq-notice-658-1121
+    title: "FAQ for Notice 658 and 1121"
+    publisher: MAS
+    doc_type: faq
+    legally_binding: false
+    version_date: "2024-12-11"
+    page_url: "https://www.mas.gov.sg/regulation/faqs/faq-on-outsourcing-guidelines"
+    pdf_url: "https://www.mas.gov.sg/-/media/mas-media-library/regulation/faqs/bd/faq-on-outsourcing-guidelines/faq-for-notice-658-and-1121_11dec2024.pdf"
+    pdf_url_note: seen
+    filename: mas-faq-notice-658-1121.pdf
+    sha256: null
+
+  - id: mas-ai-rm-guidelines
+    title: Guidelines on Artificial Intelligence Risk Management for Financial Institutions
+    publisher: MAS
+    doc_type: guidelines
+    legally_binding: false
+    version_date: "2026-10-07"   # phased adherence: 7 Oct 2027 and 7 Oct 2028
+    page_url: "https://www.mas.gov.sg/regulation/guidelines/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions"
+    pdf_url: "https://www.mas.gov.sg/-/media/mas-media-library/regulation/guidelines/bd/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions/guidelines-on-artificial-intelligence-risk-management.pdf"
+    pdf_url_note: "verify (quoted by a third-party article)"
+    filename: mas-ai-rm-guidelines.pdf
+    sha256: null
