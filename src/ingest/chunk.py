@@ -21,10 +21,12 @@ def chunk_pages(pages: list[dict]) -> list[dict]:
     out = []
     for page in pages:
         for i, piece in enumerate(chunk_text(page["text"])):
-            out.append({
-                "chunk_id": f'{page["doc_id"]}-p{page["page"]}-{i}',
-                "doc_id": page["doc_id"],
-                "page": page["page"],
-                "text": piece,
-            })
+            out.append(
+                {
+                    "chunk_id": f"{page['doc_id']}-p{page['page']}-{i}",
+                    "doc_id": page["doc_id"],
+                    "page": page["page"],
+                    "text": piece,
+                }
+            )
     return out
