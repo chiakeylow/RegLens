@@ -70,16 +70,16 @@ project more impressive.
 
 ## Download log
 
-| ID | Downloaded | Pages | SHA-256 | Last revised (per MAS) |
-|---|---|---|---|---|
-| `mas-trm-guidelines` | | | | |
-| `mas-fsm-n05` | | | | |
-| `mas-fsm-n06` | | | | |
-| `mas-faq-cyber-hygiene` | | | | |
-| `mas-outsourcing-banks` | | | | |
-| `mas-notice-658` | | | | |
-| `mas-faq-notice-658-1121` | | | | |
-| `mas-ai-rm-guidelines` | | | | |
+| ID | Downloaded | Pages | SHA-256 |
+|---|---|---|---|
+| `mas-trm-guidelines` | 2026-12-18 | 57 | 2b8959e883bd66cb17286bdfc3e04fc181a6cd0ad786c99d4998c2d6c3e0efcb |
+| `mas-fsm-n05` | 2026-12-18 | 3 | 4db66f0feabb9e24e017b3d96fdf0306c3b7c02bc7945b0b49ffb8727d2d26b6 |
+| `mas-fsm-n06` | 2026-12-18 | 4 | 95f1a911aa6972b1b068bce2ce96465adeb128c6297bff0d810fa8073b388736 |
+| `mas-faq-cyber-hygiene` | 2026-12-18 | 3 | a8bddc9344f7a1fbbd3a7d1b79cf62e2d7964c8baaa932c3e32d115f678a2051 |
+| `mas-outsourcing-banks` | 2026-12-18 | 25 | df3d4604244b3ab9a1e24766e1447af784d9d2334c6159fcb818c8f2fb157c38 |
+| `mas-notice-658` | 2026-12-18 | 25 | 52ed4347e5815db370c1a14315b2ce00db49f92aed721c917949ef0e963609db |
+| `mas-faq-notice-658-1121` | 2026-12-18 | 15 | 38c9316876f3f7be383c1c1c7848b6e38781b6c81efec41de55672a2c9589ac5 |
+| `mas-ai-rm-guidelines` | 2026-12-18 | 30 | d9a4095569da34078e2cd597cc992910e63cf88471c59cb654c0413dbaed5c6d |
 
 ## Known parsing issues
 
