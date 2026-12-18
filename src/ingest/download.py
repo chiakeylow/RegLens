@@ -8,14 +8,14 @@ import time
 from pathlib import Path
 
 import httpx
-
-from file_utils import Source, load_sources, PDF_DIR
+from file_utils import PDF_DIR, Source, load_sources
 
 logger = logging.getLogger(__name__)
 
 MAX_ATTEMPTS = 3
 PDF_HEADER = b"%PDF-"
 PDF_EOF = b"%%EOF"
+
 
 def sha256_of(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()

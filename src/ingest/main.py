@@ -1,6 +1,6 @@
-from file_utils import load_sources, get_file_path, PDF_DIR
+from clean import remove_headers_footers
+from file_utils import get_file_path, load_sources
 from read import read_pdf
-from clean import find_repeated_lines, remove_headers_footers
 
 
 def print_compare(raw_pages: list[dict], cleaned_pages: list[dict], page_index: int = 0) -> None:
@@ -26,19 +26,17 @@ def print_compare(raw_pages: list[dict], cleaned_pages: list[dict], page_index: 
     print(clean["text"])
     print("--- REMOVED ---")
     for line in removed:
-        print(repr(line)) 
+        print(repr(line))
+
 
 if __name__ == "__main__":
-    
     all_pages: list[dict] = []
     for source in load_sources():
         file_path = get_file_path(source)
         if not file_path.exists():
             continue
         raw_pages = read_pdf(file_path, source.id)
-        
+
         cleaned_pages = remove_headers_footers(raw_pages)
         print("%s: %d pages", source.id, len(cleaned_pages))
         all_pages.extend(cleaned_pages)
-
-
