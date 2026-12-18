@@ -29,7 +29,7 @@ if __name__ == "__main__":
     #     print("\n")
 
 
-    for hit in search("What must banks do about cyber hygiene?"):
+    for hit in search("abce?"):
         print(hit["doc_id"], hit["page"], round(hit["score"], 2))
-        print(hit["text"][:200], "\n")
+        print(hit["text"][:200], "\n------------\n")
     
