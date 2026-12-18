@@ -8,7 +8,8 @@ import time
 from pathlib import Path
 
 import httpx
-from file_utils import PDF_DIR, Source, load_sources
+
+from .file_utils import PDF_DIR, Source, load_sources
 
 logger = logging.getLogger(__name__)
 
