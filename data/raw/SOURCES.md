@@ -87,7 +87,10 @@ Fill this in during Step 3 as you inspect the parsed text.
 
 | ID | Issue | Handling |
 |---|---|---|
-| | | |
+|`mas-trm-guidelines` | Title, Date, Topic repeat every page | Workout a table to remove these|
+|`mas-trm-guidelines` | Subtopic is another page, cause the meaning different | Different way to read PDF|
+|`mas-trm-guidelines` | Appear page number| Need a logic to clean accordingly| 
+|`mas-trm-guidelines` | Sub item and next big topic too close. Which no belongs to it. | Different way to chunk and read PDF|
 
 ## Changelog
 
