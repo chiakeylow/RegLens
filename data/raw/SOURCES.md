@@ -87,9 +87,9 @@ Fill this in during Step 3 as you inspect the parsed text.
 
 | ID | Issue | Handling |
 |---|---|---|
-| all | Title, Date, Topic repeat every page | Workout a table to remove these|
+| all | Title, Date, Topic repeat every page |Detect lines repeated across pages and remove them (`clean.py`)|
 | all | Subtopic is another page, cause the meaning different | Different way to read PDF|
-| all | Appear page number| Need a logic to clean accordingly| 
+| all | Appear page number| Detect lines repeated across pages and remove them (`clean.py`)| 
 | all | Sub item and next big topic too close. Which no belongs to it. | Different way to chunk and read PDF|
 
 ## Changelog
