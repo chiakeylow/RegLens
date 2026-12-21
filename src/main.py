@@ -4,6 +4,11 @@ from ingest.read import read_pdf
 from ingest.chunk import chunk_pages
 from retrieval.index import build_index, search
 
+from generation.answer import build_user_prompt, SYSTEM
+from generation.llm import LLMClient
+import asyncio
+
+
 
 def build():
     all_pages: list[dict] = []
@@ -20,16 +25,15 @@ def build():
 
     index = build_index(chunked_pages)
 
+async def ask(question: str) -> str:
+    hits = search(question)
+    user_prompt = build_user_prompt(question, hits)
+    result = await LLMClient().complete(SYSTEM, user_prompt)
+    return result.text
+
 if __name__ == "__main__":
-
-    # build()
-    # result = search("robust practices")
-    # for r in result:
-    #     print(r)
-    #     print("\n")
+    print(asyncio.run(ask("where money go?")))
 
 
-    for hit in search("abce?"):
-        print(hit["doc_id"], hit["page"], round(hit["score"], 2))
-        print(hit["text"][:200], "\n------------\n")
+    
     
