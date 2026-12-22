@@ -14,7 +14,7 @@ class Citation(BaseModel):
 
 class AskResponse(BaseModel):
     answer: str
-    found: bool                 # False when the model says NOT_FOUND
+    found: bool  # False when the model says NOT_FOUND
     citations: list[Citation]
     model: str
     prompt_tokens: int

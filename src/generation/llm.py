@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 from openai import AsyncOpenAI
 
-from config import Settings, get_settings
+from src.config import PROVIDERS, Settings, get_settings
 
 
 @dataclass(frozen=True, slots=True)
@@ -20,27 +20,40 @@ class LLMResult:
 class LLMClient:
     def __init__(self, settings: Settings | None = None) -> None:
         self.settings = settings or get_settings()
+        profile = PROVIDERS.get(self.settings.llm_provider)
+        if profile is None:
+            raise ValueError(f"Unsupported LLM provider: {self.settings.llm_provider}")
+
+        api_key = (
+            self.settings.provider_api_keys.get(profile.key_field)
+            if profile.key_field
+            else "ollama"
+        )
+        if profile.key_field and not api_key:
+            raise ValueError(f"Missing API key for provider: {self.settings.llm_provider}")
+        model = self.settings.llm_model or profile.default_model
+        if model is None:
+            raise ValueError(f"No model configured for provider: {self.settings.llm_provider}")
+
+        self._model = model
+        self._extra_body = profile.extra_body
         self._client = AsyncOpenAI(
-            api_key=self.settings.deepseek_api_key,
-            base_url=self.settings.deepseek_base_url,
+            api_key=api_key,
+            base_url=profile.base_url,
             timeout=self.settings.llm_timeout_s,
             max_retries=self.settings.llm_max_retries,  # retries on timeouts and 429/5xx
         )
 
     async def complete(self, system: str, user: str) -> LLMResult:
-        extra = {}
-        if self.settings.llm_thinking:
-            extra["extra_body"] = {"thinking": {"type": self.settings.llm_thinking}}
-
         start = time.perf_counter()
         response = await self._client.chat.completions.create(
-            model=self.settings.llm_model,
+            model=self._model,
             messages=[
                 {"role": "system", "content": system},
                 {"role": "user", "content": user},
             ],
             temperature=self.settings.llm_temperature,
-            **extra,
+            extra_body=self._extra_body,
         )
         latency = time.perf_counter() - start
 

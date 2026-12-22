@@ -1,4 +1,4 @@
-from dummy import add_numbers
+from src.dummy import add_numbers
 
 
 def test_add_numbers_returns_sum() -> None:

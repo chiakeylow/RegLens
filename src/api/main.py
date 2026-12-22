@@ -13,7 +13,7 @@ from src.retrieval.index import search
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.llm = LLMClient()      # created once, reused for every request
+    app.state.llm = LLMClient()  # created once, reused for every request
     yield
 
 
@@ -26,14 +26,14 @@ def get_llm(request: Request) -> LLMClient:
 
 @app.get("/healthz")
 async def healthz() -> dict[str, str]:
-    return {"status": "ok"}          # does not call the LLM
+    return {"status": "ok"}  # does not call the LLM
 
 
 @app.post("/ask", response_model=AskResponse)
 async def ask(body: AskRequest, llm: Annotated[LLMClient, Depends(get_llm)]) -> AskResponse:
     # search() is blocking (embedding + database), so run it in a worker thread
     hits = await asyncio.to_thread(search, body.question, body.k)
-
+    print(hits)
     try:
         result = await llm.complete(SYSTEM, build_user_prompt(body.question, hits))
     except APITimeoutError as exc:

@@ -1,7 +1,9 @@
 from types import SimpleNamespace
+
 import pytest
-from config import Settings
-from generation.llm import LLMClient
+
+from src.config import Settings
+from src.generation.llm import LLMClient
 
 
 class FakeCompletions:

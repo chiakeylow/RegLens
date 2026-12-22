@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import chromadb
+from chromadb.errors import NotFoundError
 from sentence_transformers import SentenceTransformer
 
 CHROMA_PATH = Path("chroma_db")
@@ -21,7 +22,7 @@ def get_collection(reset: bool = False):
     if reset:
         try:
             client.delete_collection(COLLECTION)
-        except Exception:  # collection didn't exist yet
+        except NotFoundError:  # collection didn't exist yet
             pass
     return client.get_or_create_collection(
         name=COLLECTION,

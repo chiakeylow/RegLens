@@ -19,7 +19,7 @@ HITS = [{"doc_id": "mas-fsm-n06", "page": 2, "text": "...", "score": 0.9}]
 def make_client(monkeypatch, llm_text: str) -> TestClient:
     monkeypatch.setattr(main, "search", lambda q, k: HITS)
     app.dependency_overrides[get_llm] = lambda: FakeLLM(llm_text)
-    return TestClient(app)    # no "with": the real LLMClient is never created
+    return TestClient(app)  # no "with": the real LLMClient is never created
 
 
 def test_answer_has_citations(monkeypatch):

@@ -1,13 +1,12 @@
-from ingest.clean import remove_headers_footers
-from ingest.file_utils import get_file_path, load_sources
-from ingest.read import read_pdf
-from ingest.chunk import chunk_pages
-from retrieval.index import build_index, search
-
-from generation.answer import build_user_prompt, SYSTEM
-from generation.llm import LLMClient
 import asyncio
 
+from src.generation.answer import SYSTEM, build_user_prompt
+from src.generation.llm import LLMClient
+from src.ingest.chunk import chunk_pages
+from src.ingest.clean import remove_headers_footers
+from src.ingest.file_utils import get_file_path, load_sources
+from src.ingest.read import read_pdf
+from src.retrieval.index import build_index, search
 
 
 def build():
@@ -23,7 +22,8 @@ def build():
 
     chunked_pages = chunk_pages(all_pages)
 
-    index = build_index(chunked_pages)
+    build_index(chunked_pages)
+
 
 async def ask(question: str) -> str:
     hits = search(question)
@@ -31,9 +31,6 @@ async def ask(question: str) -> str:
     result = await LLMClient().complete(SYSTEM, user_prompt)
     return result.text
 
+
 if __name__ == "__main__":
     print(asyncio.run(ask("where money go?")))
-
-
-    
-    

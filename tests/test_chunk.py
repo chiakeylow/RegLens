@@ -1,7 +1,7 @@
 import pytest
 import tiktoken
 
-from ingest.chunk import chunk_pages, chunk_text
+from src.ingest.chunk import chunk_pages, chunk_text
 
 ENC = tiktoken.get_encoding("cl100k_base")
 LONG = " ".join(f"word{i}" for i in range(500))  # plain text, many tokens
