@@ -44,6 +44,11 @@ class LLMClient:
             max_retries=self.settings.llm_max_retries,  # retries on timeouts and 429/5xx
         )
 
+    @property
+    def model(self) -> str:
+        """Return the configured model name for eval metadata."""
+        return self._model
+
     async def complete(self, system: str, user: str) -> LLMResult:
         start = time.perf_counter()
         response = await self._client.chat.completions.create(

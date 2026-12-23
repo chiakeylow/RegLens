@@ -26,6 +26,34 @@ re-run with their original settings. v0 and v1 are unchanged; v2 MRR moved from 
 0.743 (one question's rank shifted slightly). The same questions are missed. The numbers in
 this file are the re-scored ones.
 
+## Answer quality and operational results (dev)
+
+| Version | Correctness | Faithfulness | Citation accuracy | Refusal accuracy | p50 / p95 latency (s) | Tokens (answer + judge) | API cost / 100 queries |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| v0 | 0.759 | 0.828 | 0.333 | 1.000 | 1.916 / 13.130 | 150,901 | $0.000 |
+| v1 | 0.966 | 1.000 | 0.250 | 1.000 | 2.640 / 8.918 | 148,823 | $0.000 |
+| v2 | 0.897 | 0.931 | 0.278 | 1.000 | 7.588 / 12.456 | 156,310 | $0.000 |
+| v3 | 0.862 | 0.897 | 0.222 | 1.000 | 6.342 / 9.786 | 91,732 | $0.000 |
+| v4 | 0.793 | 0.862 | 0.250 | 1.000 | 5.954 / 11.915 | 95,252 | $0.000 |
+
+- Correctness and faithfulness use the LLM judge against the golden answer and retrieved
+  context. Both answerer and judge were `qwen3.5:4b` through Ollama, so judge scores may be
+  biased toward the answer model's style and assumptions.
+- Citation accuracy is the share of questions with citations that all match the golden
+  `(document, page)` evidence; answerable answers need a citation and unanswerable answers
+  must have none.
+- p50 and p95 include retrieval plus answer generation, but exclude the judge call. Token
+  totals include both answer and judge calls.
+- Ollama has no provider API charge. The $0 figures exclude electricity and hardware costs.
+- Run the current configured index and print the table with
+  `uv run python -m src.eval.runner`; the default version label is `current`. `--version`
+  changes only the report label, so set the matching index and retrieval environment values
+  when reproducing a historical version.
+
+The hand-computed metric test uses reciprocal ranks 1, 3, and not found: MRR is
+`(1 + 1/3 + 0) / 3 = 0.44`. Correctness and faithfulness are judge labels, not deterministic
+unit-test metrics.
+
 ## v0: naive baseline
 
 - **Date:** 2026-12-23
@@ -34,7 +62,9 @@ this file are the re-scored ones.
   cosine, vector search only, k=5. Collection `reglens_v0`.
 - **Command:** `uv run python -m src.eval.runner --version v0 --no-llm`
 - **Result:** Recall@5 0.724 (21/29), MRR 0.523.
-- **LLM stage:** not run yet.
+- **LLM stage:** correctness 0.759, faithfulness 0.828, citation accuracy 0.333, refusal
+  accuracy 1.000; p50 1.916 s, p95 13.130 s. Full token and cost details are in
+  `docs/results/v0-dev.json`.
 
 ### Misses
 
@@ -60,7 +90,9 @@ every case, so these are retrieval failures, not labelling errors.
   Reproduce v0 with `CHUNK_TITLE_PREFIX=false CHROMA_COLLECTION=reglens_v0`.
 - **Command:** `uv run python -m src.eval.runner --version v1 --no-llm`
 - **Result:** Recall@5 **0.897** (26/29, +5 questions), MRR **0.658** (+0.135). No new misses.
-- **LLM stage:** not run yet.
+- **LLM stage:** correctness 0.966, faithfulness 1.000, citation accuracy 0.250, refusal
+  accuracy 1.000; p50 2.640 s, p95 8.918 s. Full token and cost details are in
+  `docs/results/v1-dev.json`.
 
 ### What changed
 
@@ -89,7 +121,8 @@ hybrid search or query rewriting rather than more chunk metadata.
 - **Result:** Recall@5 **0.897** (26/29, unchanged), MRR **0.743** (+0.085).
 - **Cost:** retrieval median **8.1 s** per question on CPU (v1: 0.04 s). This is the main
   trade-off on this machine.
-- **LLM stage:** not run yet.
+- **LLM stage:** correctness 0.897, faithfulness 0.931, citation accuracy 0.278, refusal
+  accuracy 1.000; p50 7.588 s, p95 12.456 s. Full results: `docs/results/v2-dev.json`.
 
 ### What changed
 
@@ -128,7 +161,8 @@ test separately: fewer candidates (10) or a smaller reranker model.
 - **Result:** Recall@5 **0.931** (27/29, +1 question), MRR **0.754** (+0.011, within noise).
 - **Cost:** reranker retrieval median **6.2 s** per question (v2: 8.1 s), because chunks are
   shorter.
-- **LLM stage:** not run yet.
+- **LLM stage:** correctness 0.862, faithfulness 0.897, citation accuracy 0.222, refusal
+  accuracy 1.000; p50 6.342 s, p95 9.786 s. Full results: `docs/results/v3-dev.json`.
 
 ### What changed
 
@@ -163,7 +197,8 @@ section boundaries (q34) and cover-page parsing (q14) remain open.
 - **Result:** Recall@5 **0.931** (27/29, unchanged), MRR **0.761** (+0.007, within noise).
   Distinct pages in the top 5: **5.0** for every question (v3: 4.07).
 - **Cost:** none measurable; de-duplication is a loop over 20 hits.
-- **LLM stage:** not run yet.
+- **LLM stage:** correctness 0.793, faithfulness 0.862, citation accuracy 0.250, refusal
+  accuracy 1.000; p50 5.954 s, p95 11.915 s. Full results: `docs/results/v4-dev.json`.
 
 ### What changed
 

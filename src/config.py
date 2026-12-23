@@ -48,6 +48,8 @@ class Settings(BaseSettings):
     llm_temperature: float = 0.0
     llm_timeout_s: float = 60.0
     llm_max_retries: int = 3
+    llm_input_cost_per_million_usd: float | None = None
+    llm_output_cost_per_million_usd: float | None = None
 
     # Index experiments: change these with a new collection name and an eval entry.
     chroma_collection: str = "reglens_v3"

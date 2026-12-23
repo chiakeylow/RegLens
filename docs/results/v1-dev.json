@@ -8,7 +8,7 @@
   "misses": [
     {
       "id": "q17",
-      "question": "How do Notice 658 and the Outsourcing Guidelines together address a bank\u2019s responsibility when it outsources a service to a provider and that provider uses a subcontractor?",
+      "question": "How do Notice 658 and the Outsourcing Guidelines together address a bank’s responsibility when it outsources a service to a provider and that provider uses a subcontractor?",
       "gold": [
         [
           "mas-notice-658",
@@ -110,5 +110,328 @@
         ]
       ]
     }
-  ]
+  ],
+  "correctness": 0.9655172413793104,
+  "faithfulness": 1.0,
+  "citation_accuracy": 0.25,
+  "refusal_accuracy": 1.0,
+  "false_refusals": 0,
+  "p50_latency_s": 2.640494400053285,
+  "p95_latency_s": 8.917883899994195,
+  "prompt_tokens": 73497,
+  "completion_tokens": 4877,
+  "judge_prompt_tokens": 68337,
+  "judge_completion_tokens": 2112,
+  "total_tokens": 148823,
+  "answer_cost_usd": 0.0,
+  "judge_cost_usd": 0.0,
+  "cost_per_100_queries_usd": 0.0,
+  "answer_model": "qwen3.5:4b",
+  "judge_model": "qwen3.5:4b",
+  "outputs": [
+    {
+      "id": "q01",
+      "answer": "The maximum unscheduled downtime permitted for each critical system under FSM-N05 is 4 hours within any period of 12 months. [doc_id mas-fsm-n05 p.3]",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The answer accurately reflects the constraint in the retrieved context (FSM-N05, page 3), which states that maximum unscheduled downtime must not exceed a total of 4 hours within any period of 12 months."
+    },
+    {
+      "id": "q02",
+      "answer": "According to Notice FSM-N05, a Bank must establish a recovery time objective (\"RTO\") of not more than **4 hours** for each critical system. [doc_id mas-fsm-n05 p.6]",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The answer correctly states the maximum RTO (not more than 4 hours) as specified in the retrieved context for FSM-N05."
+    },
+    {
+      "id": "q03",
+      "answer": "A Bank must notify the Authority (MAS) as soon as possible, but not later than 1 hour, upon the discovery of a relevant incident [doc_id mas-fsm-n05 p.3].",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The answer accurately reflects the requirement in Section 7 of the retrieved context (mas-fsm-n05 p.3), stating that notification must be 'as soon as possible, but not later than 1 hour'."
+    },
+    {
+      "id": "q05",
+      "answer": "FSM-N05 took effect on 10 May 2024 [doc_id mas-fsm-n05 p.3].",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The answer correctly states the effective date (10 May 2024) as found in the reference and is fully supported by the context under the 'Effective Date' section of FSM-N05."
+    },
+    {
+      "id": "q06",
+      "answer": "Under Notice FSM-N05, a \"critical system\" in relation to a Bank means a system, the failure of which will cause significant disruption to the operations of the bank or materially impact the Bank's service to its customers. Examples include systems that:\n(a) process transactions that are time critical; or  \n(b) provide essential services to customers [doc_id p.1].",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The generated answer accurately defines 'critical system' and provides the specific examples (time-critical transactions, essential customer services) as defined in the retrieved context for Notice FSM-N05."
+    },
+    {
+      "id": "q07",
+      "answer": "Banks must submit the outsourcing register to MAS semi-annually and at any time upon request by the Authority [doc_id mas-notice-658 p.5]. Additionally, under the FAQ for Notice 658 and 1121, banks are expected to submit the register no later than 15 business days after the reporting dates of 30 June and 31 December of each year [doc_id mas-faq-notice-658-1121 p.9].",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The answer correctly states the submission frequency (semi-annually and upon request) as found in both the reference and the retrieved context (specifically Notice 658 Section 3.2 and FAQ A10). The additional detail regarding the specific reporting dates (June/December) is also supported by the context."
+    },
+    {
+      "id": "q08",
+      "answer": "To meet the definition of an \"ongoing outsourced relevant service\" for a bank in Singapore, the service must be obtained or received for:\n\n1.  **More than 12 months**; or\n2.  **12 months or less**, but where the outsourcing agreement is renewed or extended (or the bank intends to renew or extend) such that the **cumulative duration exceeds or will exceed 12 months**.\n\nThis definition is explicitly stated in [mas-notice-658 p.3].",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The generated answer accurately reflects the definition of an 'ongoing outsourced relevant service' found in the retrieved context (specifically [mas-notice-658 p.3]), matching the reference answer's substance regarding the 12-month threshold and cumulative duration."
+    },
+    {
+      "id": "q10",
+      "answer": "The effective date of FSM-N06 is 10 May 2024 [doc_id mas-fsm-n06 p.4].",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The answer correctly identifies the effective date as 10 May 2024, which is explicitly stated in Section 5.1 of the retrieved context for Notice FSM-N06."
+    },
+    {
+      "id": "q11",
+      "answer": "When no security patch is available to address a vulnerability, the relevant entity must ensure that controls are instituted to reduce any risk posed by such vulnerability to such a system [doc_id mas-fsm-n06 p.4]. Additionally, if the system cannot conform to the set of security standards due to unavailability of patches or other reasons, the relevant entity must also institute controls to reduce the risk posed by such non-conformity [doc_id mas-fsm-n06 p.4].\n\nIn terms of specific actions for Financial Institutions (FIs), they should adopt a risk-based approach to prioritize patching and develop a remediation plan commensurate with the criticality of the affected systems and the risks the vulnerability poses. If a security patch is not available, an FI should take steps to mitigate the risks that the vulnerability poses, such as using appropriate network security devices to detect and intercept or drop malicious payloads [doc_id mas-faq-cyber-hygiene p.2].",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The answer accurately reflects the reference by stating that controls must be instituted to reduce risk when no patch is available. It correctly cites the specific text from FSM-N06 and supports the additional context about FI actions with the FAQ document."
+    },
+    {
+      "id": "q12",
+      "answer": "Based on the provided context, **Notice FSM-N06** requires multi-factor authentication for the following accounts:\n\n1.  **All administrative accounts** in respect of any operating system, database, application, security appliance, or network device that is a **critical system**. [doc_id mas-fsm-n06 p.4]\n2.  **All accounts** on any system used by the relevant entity to access **customer information through the internet**. [doc_id mas-fsm-n06 p.4]\n\nAdditionally, while not explicitly listed as a requirement for *all* administrative accounts in FSM-N06, the **TRM Guidelines** (which apply to Financial Institutions generally) state that multi-factor authentication should be implemented for users with access to **sensitive system functions**. [doc_id mas-trm-guidelines p.34] However, strictly adhering to the requirements of **FSM-N06**, the two categories listed above are the mandates.",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The answer accurately lists the two account types specified in the retrieved context (administrative accounts on critical systems and accounts accessing customer information via the internet) without adding unsupported claims."
+    },
+    {
+      "id": "q13",
+      "answer": "Based on the provided context, the three risk dimensions minimally considered in an AI use-case risk materiality assessment are:\n\n1.  **Impact**: The potential consequences of a failure, malfunction, or poor performance of the AI on the FI (e.g., financial, operational, regulatory, reputational) and its customers or other stakeholders [doc_id p.16].\n2.  **Complexity**: Arising from the nature of the AI technology used, the novelty of its application, the data it uses, or the explainability of its outputs [doc_id p.16].\n3.  **Reliance**: The level of reliance on AI (including third-party AI) for the associated decision or output, including the extent of autonomy granted to the AI system or model and the degree of human involvement or oversight in the process it supports [doc_id p.16].",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The answer correctly identifies the three risk dimensions (Impact, Complexity, Reliance) as explicitly listed in section 4.12 of the retrieved context and provides accurate definitions for each based on that text."
+    },
+    {
+      "id": "q14",
+      "answer": "The provided context does not contain a specific date for the \"Technology Risk Management Guidelines\" (TRM Guidelines). It only lists a date, \"7 October 2026\", which is associated with the \"Guidelines on Artificial Intelligence Risk Management for Financial Institutions\" [mas-ai-rm-guidelines p.1].\n\nNOT_FOUND",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": false,
+      "faithful": true,
+      "judge_reason": "The answer correctly identifies that the provided context does not contain a date for the Technology Risk Management Guidelines (the reference answer 'January 2021' is not in the text). The answer is faithful because it accurately reflects the content of the retrieved snippets, which only show a date for AI guidelines and no date for TRM guidelines."
+    },
+    {
+      "id": "q15",
+      "answer": "The basic purpose of the MAS Guidelines on Outsourcing (Banks) is to set out the Monetary Authority of Singapore's (MAS) expectations for a bank or merchant bank that has entered into or is planning to enter into an arrangement for ongoing outsourced relevant services (\"outsourcing arrangement\"). These guidelines aim to ensure that banks adopt a sound and responsive risk management framework for their outsourcing arrangements, as outsourcing may increase the risk profile of an institution due to factors such as reputation, compliance, operational risks from service provider failure, security breaches, or the inability to comply with legal and regulatory requirements. Additionally, the guidelines emphasize that outsourcing does not diminish the obligations of an institution, its board, and senior management to comply with relevant laws and regulations in Singapore [doc_id p.2].",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The generated answer accurately reflects the purpose of the guidelines as stated in Section 1.2 of the context, which defines the document's scope regarding banks' expectations for ongoing outsourced relevant services and the adoption of risk management frameworks."
+    },
+    {
+      "id": "q17",
+      "answer": "Based on the provided context, Notice 658 and the *Guidelines on Outsourcing (Banks)* address a bank's responsibility regarding subcontractors in the following ways:\n\n*   **Risk-Proportionate Oversight:** When a service provider discloses customer information to sub-contractors (including affiliates acting as sub-contractors), the bank must take \"reasonable steps, on a risk-proportionate and best-effort basis\" to ensure the sub-contractor is subject to similar standards as the service provider [doc_id mas-faq-notice-658-1121 p.4].\n*   **Contractual Obligations:** The bank should seek to ensure that the sub-contracting agreement includes a provision stating that if the bank stops obtaining or receiving the service, the sub-contractor must ensure customer information is \"deleted, destroyed or rendered unusable as soon as possible\" (except in specified circumstances) [doc_id mas-faq-notice-658-1121 p.4].\n*   **Reference to Guidelines:** The expectation for this deletion/destroying of data upon termination is explicitly set out in paragraph 3.5.3 of the *Guidelines on Outsourcing (Banks)* [doc_id mas-faq-notice-658-1121 p.4].\n*   **Specific Circumstances for Deletion:** The exceptions where data does not need to be deleted are defined in paragraph 5.3(b)(vi) of the *Guidelines*, which include situations where the sub-contractor is prohibited from doing so by written law or foreign laws [doc_id mas-faq-notice-658-1121 p.4].\n*   **Evaluation and Safeguards:** Before obtaining an outsourced relevant service involving customer information, the bank must evaluate the service provider's ability to safeguard confidentiality and integrity (which extends to their subcontractors in practice). The bank must also implement measures to ensure access to records and documents relating to the provision of the service [doc_id mas-notice-658 p.14].\n*   **Termination Rights:** If a sub-contractor fails to safeguard information, fails to comply with written law, or if there is a demonstrable deterioration in their ability to safeguard confidentiality, the bank may terminate the arrangement [doc_id mas-notice-658 p.13].",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The generated answer accurately reflects the reference answer's core message: that banks remain responsible and must manage subcontractors with appropriate controls (oversight, confidentiality, data deletion). All specific claims in the answer are supported by the provided context, including the risk-proportionate approach, contractual obligations for data deletion upon termination, and the conditions under which such deletion is required."
+    },
+    {
+      "id": "q19",
+      "answer": "A bank should approach due diligence by evaluating all relevant information about the service provider, including their experience, financial strength, corporate governance, security controls, risk management framework, insurance coverage, and compliance track record [doc_id mas-outsourcing-banks p.9]. The assessment must be conducted as if the service were performed by the bank itself to meet its obligations as a regulated entity [doc_id mas-outsourcing-banks p.8].\n\nTo keep the assessment current, the bank should:\n1.  **Document** the due diligence undertaken during the assessment process [doc_id mas-outsourcing-banks p.10].\n2.  **Re-perform** the due diligence periodically as part of monitoring and control processes. The frequency can be determined using a risk-based approach, which may vary depending on the nature, extent of risk, and potential impact of disruption or breach (e.g., reduced due diligence may suffice for intragroup arrangements) [doc_id mas-outsourcing-banks p.10].\n3.  **Ensure** that the information used for evaluation is sufficiently current [doc_id mas-outsourcing-banks p.10].\n4.  Consider findings from the due diligence to determine the frequency and scope of audits on the service provider [doc_id mas-outsourcing-banks p.10].\n\nIf a bank relies on a third party to perform these checks, it must document its satisfaction that requirements are met, obtain a record or report setting out the basis for the third party's assessment, and review the third party's evaluation [doc_id mas-notice-658 p.7].",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The generated answer accurately reflects the reference answer by covering all key substantive points: evaluating specific factors (capability, financial strength, governance, security, etc.) and keeping assessments current through documentation, periodic re-performance on a risk-based basis, and ensuring information currency. All claims are supported by the provided context."
+    },
+    {
+      "id": "q20",
+      "answer": "According to **FSM-N06**, if no security patch is available to address a known vulnerability, the relevant entity must ensure that controls are instituted to reduce any risk posed by such vulnerability to the system [doc_id mas-fsm-n06 p.4].\n\nThe FAQ accompanying FSM-N06 elaborates on this by stating that an FI should adopt a risk-based approach to prioritize patching. If a security patch is not available (such as in the case of a zero-day vulnerability), the FI should take steps to mitigate the risks posed by the vulnerability. An example provided is using appropriate network security devices to detect, intercept, or drop malicious payloads targeted to exploit the vulnerability [doc_id mas-faq-cyber-hygiene p.2].",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The answer accurately reflects the reference by stating that if no patch is available, controls must be instituted to reduce risk (FSM-N06) and provides the specific example of using network security devices to detect/drop payloads from the FAQ. All claims are supported by the retrieved context."
+    },
+    {
+      "id": "q21",
+      "answer": "To make its AI risk materiality assessment meaningful before deployment and maintain it over time, a Financial Institution (FI) should take the following actions based on the provided guidelines:\n\n**Before Deployment:**\n*   **Establish an Assessment Methodology:** The FI must establish a methodology to evaluate the risk materiality of an AI use case based on the nature of its business and the risks arising from the systems and models used. This methodology should be applied consistently to each AI use case [doc_id p.15].\n*   **Consider Inherent and Residual Risk:** The assessment must consider both the inherent risk materiality before controls are applied and the residual risk materiality after controls are applied. The FI should ensure that the residual risk meets its risk appetite before deployment [doc_id p.15].\n*   **Cover Relevant Risk Dimensions:** The assessment should minimally cover various risk dimensions relevant to the FI's context, including:\n    *   **Impact:** Potential consequences of failure, malfunction, or poor performance on the FI and customers (e.g., financial, operational, regulatory, reputational).\n    *   **Adversarial Threats:** Risks related to manipulation, evasion, poisoning, and the need for safeguards like input validation, throttling, and anomaly detection [doc_id p.15].\n*   **Apply Proportionate Controls:** The assessment ensures controls are applied proportionately to the risks, meaning higher risk materiality use cases receive more stringent scrutiny and robust controls [doc_id p.15].\n*   **Formal Independent Validation (for High Risk):** For AI use cases assessed as having high risk materiality, formal independent validation should be conducted by competent personnel or functions independent from development and deployment teams. This validation should cover conceptual soundness, data quality, implementation integrity, evaluation measures, explainability, fairness, and assumptions/limitations [doc_id p.26].\n*   **Documented Review (for Other Risks):** For use cases not assessed as high risk, other forms of documented review (e.g., peer reviews by qualified individuals not involved in development) on key aspects of the process may be undertaken [doc_id p.26].\n\n**To Maintain the Assessment Over Time:**\n*   **Regular Review of Methodology and Assessments:** The FI should regularly review its risk materiality assessment methodology and the assessments for each AI use case to ensure their continued relevance and appropriateness [doc_id p.15].\n*   **Ongoing Monitoring:** The FI must develop and implement comprehensive controls for the ongoing monitoring of all deployed AI (including third-party AI). This is critical due to uncertainties, dynamic nature, model staleness, and data/model drifts over time [doc_id p.27].\n*   **Monitor Key Metrics and Drifts:** Monitoring should include defining key metrics (e.g., robustness, stability, data quality, fairness) with acceptable performance thresholds and tiered warning levels. It must also check for data drifts, concept drifts, and overall model drifts [doc_id p.27].\n*   **Monitor Incident Management:** Robust processes for reporting, tracking, escalating, and resolving issues or incidents must be established. For high-risk AI, \"kill switches\" or override mechanisms should be considered to rapidly deactivate the system if it exceeds risk tolerances [doc_id p.27].\n*   **Feedback Mechanisms:** Users of deployed AI should be provided with appropriate mechanisms to provide feedback and report issues to support continuous improvement [doc_id p.27].",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The generated answer accurately reflects the reference answer's requirements (consistent methodology, inherent/residual risk, impact/complexity/reliance considerations, residual risk within appetite, regular reviews) and provides detailed supporting evidence from the retrieved context. All factual claims are supported by the provided text."
+    },
+    {
+      "id": "q23",
+      "answer": "Based on the provided context, an FI should handle a high-risk AI use case that fails or behaves unexpectedly by implementing specific incident management controls and potentially using override mechanisms.\n\nSpecifically:\n*   The FI should establish robust processes for reporting, tracking, escalating, and resolving issues or incidents if breaches or anomalies arise from monitoring [doc_id p.27].\n*   For high-risk materiality AI, the FI should consider implementing **\"kill switches\" or override mechanisms** to rapidly deactivate the AI system if it exceeds risk tolerances [doc_id p.27].\n*   Resolution approaches may include retraining, adjustments, redevelopment, or decommissioning of the underlying AI model or system, depending on the severity and nature of the issue [doc_id p.27].\n*   The FI should provide users of deployed AI with appropriate mechanisms to provide feedback and report issues to support continuous improvement, redress, and resolution of issues [doc_id p.27].",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The generated answer accurately reflects the reference answer's core advice (contingency plans, fallbacks/kill switches) and is fully supported by Section 5.21(b) of the retrieved context regarding incident management and kill switches for high-risk AI."
+    },
+    {
+      "id": "q24",
+      "answer": "The TRM Guidelines connect recovery objectives with disaster recovery planning by requiring Financial Institutions (FIs) to establish specific recovery time objectives (RTO) and recovery point objectives (RPO) that are aligned with their business resumption and system recovery priorities [doc_id 28.PAGE]. These established objectives then serve as the basis for the content of the disaster recovery plan, which must include procedures to recover systems from various disaster scenarios [doc_id 28.PAGE]. Furthermore, the guidelines mandate that the disaster recovery plan should be tested regularly to validate its effectiveness and ensure it meets these defined recovery objectives [doc_id 29.PAGE], with relevant stakeholders participating in the test to ascertain if systems are performing as expected [doc_id 29.PAGE].",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The generated answer accurately reflects the content of the retrieved context. It correctly identifies that FIs must establish RTOs and RPOs aligned with business priorities (Section 8.2.1) and that these objectives form the basis for the disaster recovery plan's procedures (Section 8.2.2). It also faithfully reports the requirement to test the plan regularly to validate effectiveness against defined objectives (Section 8.3.1). The answer is supported by the provided text."
+    },
+    {
+      "id": "q25",
+      "answer": "When a system is unable to conform to the set of security standards, the relevant entity must ensure that controls are instituted to reduce any risk posed by such non-conformity [doc_id mas-fsm-n06 p.4].\n\nThe FAQ elaborates on this requirement as follows:\n*   In the event that a system cannot conform to the FI's security standards, the FI should institute appropriate risk mitigating controls and have a process to seek dispensation from its senior management [doc_id mas-faq-cyber-hygiene p.2].",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The answer accurately reflects the substantive content of both the reference and the retrieved context. It correctly identifies that controls must be instituted to reduce risk (supported by FSM-N06 p.4) and that the FAQ specifies instituting risk-mitigating controls and seeking senior-management dispensation (supported by FAQ p.2)."
+    },
+    {
+      "id": "q27",
+      "answer": "Based on the provided context, here are four categories of financial institutions listed in the FAQ table (excluding banks):\n\n1.  Any credit card or charge card issuers [doc_id mas-faq-cyber-hygiene p.1]\n2.  Any finance companies [doc_id mas-faq-cyber-hygiene p.1]\n3.  All merchant banks [doc_id mas-faq-cyber-hygiene p.1]\n4.  All licensees, operators and settlement institutions of designated payment systems and digital payment token service providers [doc_id mas-faq-cyber-hygiene p.1]\n\n(Other valid answers from the list include: Any designated financial holding companies, All licensed credit bureaus, All registered insurance brokers, All capital markets financial institutions, and Any licensed financial advisers.)",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The answer correctly lists four categories of financial institutions from the FAQ table that are not banks, and all claims are directly supported by the provided context."
+    },
+    {
+      "id": "q28",
+      "answer": "Based on the provided context, the six main sections listed in the Contents are:\n\n1. Introduction [doc_id p.2]\n2. Application of the Guidelines [doc_id p.2]\n3. AI Oversight [doc_id p.2]\n4. Key AI Risk Management Systems, Policies and Procedures [doc_id p.2]\n5. AI Life Cycle Controls [doc_id p.2]\n6. AI Capability & Capacity [doc_id p.2]",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The generated answer correctly lists the six sections found in the 'Contents' section of the retrieved context and matches the reference answer substantively."
+    },
+    {
+      "id": "q29",
+      "answer": "Based on the provided context, here are four examples of AI inventory attributes suggested by the guidelines:\n\n1.  **Purpose and description** [doc_id p.14]\n2.  **Approved scope of use (e.g., jurisdiction)** [doc_id p.14]\n3.  **Model type** [doc_id p.14]\n4.  **Data used** [doc_id p.14]\n\n*(Other valid examples from the text include: dependencies, lifecycle status, assigned risk materiality rating, model review status, key roles and responsibilities, and links to essential documentation.)*",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The answer correctly lists four examples of AI inventory attributes found in the reference text (purpose/description, approved scope of use, model type, data used). All claims are directly supported by Section 4.7 of the retrieved context."
+    },
+    {
+      "id": "q30",
+      "answer": "Based on the provided context, the two examples of critical-system characteristics described in Notice FSM-N05 are:\n\n1.  Systems that process transactions that are time critical.\n2.  Systems that provide essential services to customers.\n\nThese are found in section 2(c) of [mas-fsm-n05 p.1], which defines \"critical system\" as a system where the failure will cause significant disruption or materially impact service, specifically listing \"(a) processes transactions that are time critical; or (b) provides essential services to customers\".",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The answer correctly identifies the two examples of critical-system characteristics defined in FSM-N05 as found in the retrieved context (Section 2). The claims are fully supported by the text provided."
+    },
+    {
+      "id": "q32",
+      "answer": "MAS allows a maximum of 4 hours of unscheduled downtime for each critical system within any period of 12 months [doc_id mas-fsm-n05 p.3].",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The answer accurately reflects the constraint found in the retrieved context (mas-fsm-n05 p.3), which states that unscheduled downtime for critical systems must not exceed 4 hours within any 12-month period."
+    },
+    {
+      "id": "q33",
+      "answer": "The clock starts from the point of disruption [doc_id mas-fsm-n05 p.3].",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The answer correctly identifies 'the point of disruption' as the start time for the recovery target, which is explicitly stated in the retrieved context (mas-fsm-n05 p.3). The answer is faithful to the source text."
+    },
+    {
+      "id": "q34",
+      "answer": "No, a bank cannot simply allow a vendor to pass customer data to another company unless specific conditions are met regarding necessity and consent.\n\nAccording to the Guidelines on Outsourcing (Banks), customer information disclosed to or accessed by a sub-contractor must be done **only to the extent that is necessary** for the sub-contractor to perform its duties under the sub-contracting arrangement [doc_id mas-outsourcing-banks p.13]. Furthermore, banks are required to include provisions in their outsourcing agreements ensuring that sub-contractors do not disclose customer information to any third party unless compelled by law [doc_id mas-outsourcing-banks p.14].\n\nAdditionally, if a service provider discloses customer information to affiliates or other representatives (such as attorneys or auditors), the bank should ensure these parties have a reasonable need to know and are subject to confidentiality obligations no less restrictive than those owed to the bank's customers [doc_id mas-faq-notice-658-1121 p.4]. If such access is necessary, it is considered an instance of disclosure by the bank, which must comply with privacy provisions in Section 47 of the Banking Act 1970 [doc_id mas-faq-notice-658-1121 p.5].",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The answer correctly identifies the conditions (necessity and consent) mentioned in the reference and supports them with accurate citations from the retrieved context regarding sub-contractor duties and disclosure rules."
+    },
+    {
+      "id": "q36",
+      "answer": "No. According to the guidelines, an FI should apply controls in a **proportionate manner** based on the size, nature of activities, use of AI, and risk profile [doc_id p.8]. Specifically, paragraph 2.2 states that life cycle controls may be \"calibrated based on their relevance to the AI use cases, systems or models\" and implemented \"based on the risk materiality of the AI use case\" [doc_id p.8].\n\nFurthermore, paragraph 2.3 allows an FI to apply basic AI governance policies if the poor performance or unavailability of the AI is unlikely to have a material adverse impact. Paragraph 2.4 explicitly lists examples of such low-impact uses, including \"Using AI to assist in drafting, proofreading or rephrasing emails\" and \"Using AI to assist in summarising documents\" [doc_id p.8]. Therefore, routine office work does not require applying every control at the highest level; controls should be scaled according to risk materiality.",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The answer correctly identifies that controls must be proportionate and not applied at the highest level for low-impact tasks. It accurately cites paragraphs 2.2 and 2.3 from the provided context regarding risk materiality and basic governance for low-impact uses."
+    },
+    {
+      "id": "q37",
+      "answer": "Based on the provided context, if an outsourcing provider is based abroad, a Bank should worry about **country risk**, which includes adverse effects from economic, social, and political conditions and events in the foreign country that could prevent the service provider from carrying out its agreement terms [doc_id p.20].\n\nSpecifically, the Guidelines highlight the following concerns beyond price and service quality:\n*   **Government policies:** Changes in how the government operates or regulates [doc_id p.20].\n*   **Political, social, and economic conditions:** Events that may adversely affect the Bank [doc_id p.20].\n*   **Legal and regulatory developments:** Changes in laws in the foreign country [doc_id p.20].\n*   **Monitoring and execution capabilities:** The Bank's ability to effectively monitor the service provider and execute its business continuity management plans and exit strategy [doc_id p.20].\n*   **Disaster recovery arrangements:** Risks associated with information and data being moved to primary or backup sites located in foreign countries, including risks related to the medium of transport (physical or electronic) [doc_id p.20].\n*   **Confidentiality and access restrictions:** Jurisdictions that do not uphold confidentiality clauses or where prompt access to information by MAS (or its agents) may be impeded by legal or administrative restrictions [doc_id p.20].\n*   **The external environment:** The political, economic, social, and legal environment of the jurisdiction in which the service provider operates [doc_id p.9].",
+      "found": true,
+      "model": "qwen3.5:4b",
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The generated answer accurately reflects the reference answer by identifying 'country risk' and listing specific factors supported by the retrieved context (government policies, political/social/economic conditions, legal/regulatory developments, monitoring/exit arrangements, disaster recovery/access restrictions). All claims are substantiated by the provided text."
+    },
+    {
+      "id": "q38",
+      "answer": "NOT_FOUND",
+      "found": false,
+      "model": "qwen3.5:4b"
+    },
+    {
+      "id": "q39",
+      "answer": "NOT_FOUND",
+      "found": false,
+      "model": "qwen3.5:4b"
+    },
+    {
+      "id": "q40",
+      "answer": "NOT_FOUND",
+      "found": false,
+      "model": "qwen3.5:4b"
+    },
+    {
+      "id": "q42",
+      "answer": "NOT_FOUND",
+      "found": false,
+      "model": "qwen3.5:4b"
+    },
+    {
+      "id": "q43",
+      "answer": "NOT_FOUND",
+      "found": false,
+      "model": "qwen3.5:4b"
+    },
+    {
+      "id": "q45",
+      "answer": "NOT_FOUND",
+      "found": false,
+      "model": "qwen3.5:4b"
+    },
+    {
+      "id": "q46",
+      "answer": "NOT_FOUND",
+      "found": false,
+      "model": "qwen3.5:4b"
+    }
+  ],
+  "llm_provider": "ollama"
 }

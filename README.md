@@ -29,21 +29,26 @@ I built RegLens to explore a practical question: **how do you know a RAG system 
 
 ## Results
 
-| Version | Change | Recall@5 | MRR | Correctness | Refusal acc. |
-|---|---|---|---|---|---|
-| v0 | Naive baseline | 0.724 | 0.523 | | |
-| v1 | + Document title in every chunk | 0.897 | 0.658 | | |
-| v2 | + Cross-encoder reranker (20 → 5) | 0.897 | 0.743 | | |
-| v3 | + Numbered-paragraph chunking (≤250 tokens) | 0.931 | 0.754 | | |
-| v4 | + One chunk per page in the top 5 | 0.931 | 0.761 | | |
-| v5 | + Hybrid search | | | | |
-| v6 | + Strict grounding prompt | | | | |
+| Version | Change | Recall@5 | MRR | Correctness | Faithfulness | Citation acc. | Refusal acc. | p50 / p95 (s) | API $ / 100 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| v0 | Naive baseline | 0.724 | 0.523 | 0.759 | 0.828 | 0.333 | 1.000 | 1.916 / 13.130 | 0.000 |
+| v1 | + Document title in every chunk | 0.897 | 0.658 | 0.966 | 1.000 | 0.250 | 1.000 | 2.640 / 8.918 | 0.000 |
+| v2 | + Cross-encoder reranker (20 candidates to 5) | 0.897 | 0.743 | 0.897 | 0.931 | 0.278 | 1.000 | 7.588 / 12.456 | 0.000 |
+| v3 | + Numbered-paragraph chunks (up to 250 tokens) | 0.931 | 0.754 | 0.862 | 0.897 | 0.222 | 1.000 | 6.342 / 9.786 | 0.000 |
+| v4 | + One chunk per page in the top 5 | 0.931 | 0.761 | 0.793 | 0.862 | 0.250 | 1.000 | 5.954 / 11.915 | 0.000 |
+| v5 | + Hybrid search | | | | | | | | |
+| v6 | + Strict grounding prompt | | | | | | | | |
 
-Dev split (29 answerable questions); retrieval metrics from `--no-llm` runs.
+Dev split (29 answerable, 7 unanswerable). Correctness and faithfulness use an LLM judge.
+The answerer and judge were both `qwen3.5:4b` through Ollama, so judge scores may favor the
+answer model's style or assumptions. Ollama API cost is $0; hardware and electricity costs
+are not included. See [evaluation details](docs/results.md) and raw reports in `docs/results/`.
 
-- **Recall@5:** share of questions where the page holding the answer is in the top 5 results.
-  If it isn't there, the LLM cannot answer correctly.
-- **MRR:** how high that page ranks (1.0 = always first, 0.5 = usually second).
+Run the current configured index and print the results table:
+
+```bash
+uv run python -m src.eval.runner
+```
 
 ### How each version improved
 
