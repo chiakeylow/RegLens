@@ -3,6 +3,8 @@
 import logging
 from pathlib import Path
 
+from src.config import get_settings
+
 from .chunk import chunk_pages
 from .clean import remove_headers_footers
 from .file_utils import PDF_DIR, Source, get_file_path, load_sources
@@ -38,9 +40,17 @@ def build() -> None:
         raw_pages = read_pdf(get_file_path(source), source.id)
         all_pages.extend(remove_headers_footers(raw_pages))
 
-    chunks = chunk_pages(all_pages)
+    settings = get_settings()
+    titles = {s.id: s.title for s in sources} if settings.chunk_title_prefix else None
+    chunks = chunk_pages(all_pages, titles=titles)
     build_index(chunks)
-    logger.info("Indexed %d chunks from %d documents", len(chunks), len(sources))
+    logger.info(
+        "Indexed %d chunks from %d documents into %s (title prefix: %s)",
+        len(chunks),
+        len(sources),
+        settings.chroma_collection,
+        settings.chunk_title_prefix,
+    )
 
 
 def main() -> None:

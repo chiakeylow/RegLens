@@ -1,0 +1,114 @@
+{
+  "version": "v1",
+  "split": "dev",
+  "n_questions": 36,
+  "n_answerable": 29,
+  "recall@5": 0.896551724137931,
+  "mrr": 0.6580459770114943,
+  "misses": [
+    {
+      "id": "q17",
+      "question": "How do Notice 658 and the Outsourcing Guidelines together address a bank\u00e2\u20ac\u2122s responsibility when it outsources a service to a provider and that provider uses a subcontractor?",
+      "gold": [
+        [
+          "mas-notice-658",
+          8
+        ],
+        [
+          "mas-outsourcing-banks",
+          3
+        ],
+        [
+          "mas-outsourcing-banks",
+          13
+        ]
+      ],
+      "got": [
+        [
+          "mas-faq-notice-658-1121",
+          5
+        ],
+        [
+          "mas-notice-658",
+          3
+        ],
+        [
+          "mas-faq-notice-658-1121",
+          4
+        ],
+        [
+          "mas-notice-658",
+          14
+        ],
+        [
+          "mas-notice-658",
+          13
+        ]
+      ]
+    },
+    {
+      "id": "q23",
+      "question": "How should an FI handle a high-risk AI use case if the AI service fails or behaves unexpectedly?",
+      "gold": [
+        [
+          "mas-ai-rm-guidelines",
+          17
+        ]
+      ],
+      "got": [
+        [
+          "mas-ai-rm-guidelines",
+          23
+        ],
+        [
+          "mas-ai-rm-guidelines",
+          26
+        ],
+        [
+          "mas-ai-rm-guidelines",
+          21
+        ],
+        [
+          "mas-ai-rm-guidelines",
+          27
+        ],
+        [
+          "mas-ai-rm-guidelines",
+          13
+        ]
+      ]
+    },
+    {
+      "id": "q34",
+      "question": "Can a bank just let a vendor pass customer data to another company as part of a material outsourced service?",
+      "gold": [
+        [
+          "mas-notice-658",
+          8
+        ]
+      ],
+      "got": [
+        [
+          "mas-outsourcing-banks",
+          13
+        ],
+        [
+          "mas-faq-notice-658-1121",
+          5
+        ],
+        [
+          "mas-outsourcing-banks",
+          15
+        ],
+        [
+          "mas-outsourcing-banks",
+          14
+        ],
+        [
+          "mas-faq-notice-658-1121",
+          4
+        ]
+      ]
+    }
+  ]
+}

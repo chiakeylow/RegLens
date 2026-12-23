@@ -42,6 +42,10 @@ class Settings(BaseSettings):
     llm_timeout_s: float = 60.0
     llm_max_retries: int = 3
 
+    # Index experiments: change these with a new collection name and an eval entry.
+    chroma_collection: str = "reglens_v1"
+    chunk_title_prefix: bool = True  # v1: start every chunk with "[doc_id] title"
+
     deepseek_api_key: str | None = None
     openai_api_key: str | None = None
     dashscope_api_key: str | None = None

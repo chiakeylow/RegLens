@@ -47,3 +47,24 @@ def test_chunk_pages_keeps_metadata():
     assert all(c["doc_id"] == "mas-fsm-n06" and c["page"] == 3 for c in chunks)
     assert chunks[0]["chunk_id"] == "mas-fsm-n06-p3-0"
     assert len({c["chunk_id"] for c in chunks}) == len(chunks)  # IDs are unique
+
+
+TITLES = {"mas-fsm-n05": "Notice FSM-N05: Technology Risk Management (banks)"}
+
+
+def test_chunk_pages_prefixes_doc_id_and_title_when_titles_given():
+    pages = [{"doc_id": "mas-fsm-n05", "page": 3, "text": "Banks must report incidents."}]
+    chunks = chunk_pages(pages, titles=TITLES)
+    expected = "[mas-fsm-n05] Notice FSM-N05: Technology Risk Management (banks)\n"
+    assert chunks[0]["text"] == expected + "Banks must report incidents."
+
+
+def test_chunk_pages_has_no_prefix_without_titles():
+    pages = [{"doc_id": "mas-fsm-n05", "page": 3, "text": "Banks must report incidents."}]
+    assert chunk_pages(pages)[0]["text"] == "Banks must report incidents."
+
+
+def test_prefixed_chunks_stay_within_size():
+    pages = [{"doc_id": "mas-fsm-n05", "page": 3, "text": LONG}]
+    chunks = chunk_pages(pages, titles=TITLES, size=50, overlap=10)
+    assert all(len(ENC.encode(c["text"])) <= 50 for c in chunks)

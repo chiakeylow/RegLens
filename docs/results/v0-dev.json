@@ -4,5 +4,271 @@
   "n_questions": 36,
   "n_answerable": 29,
   "recall@5": 0.7241379310344828,
-  "mrr": 0.5229885057471264
+  "mrr": 0.5229885057471264,
+  "misses": [
+    {
+      "id": "q03",
+      "question": "How soon must a bank notify MAS after discovering a relevant incident under FSM-N05?",
+      "gold": [
+        [
+          "mas-fsm-n05",
+          3
+        ]
+      ],
+      "got": [
+        [
+          "mas-fsm-n05",
+          1
+        ],
+        [
+          "mas-fsm-n06",
+          1
+        ],
+        [
+          "mas-notice-658",
+          1
+        ],
+        [
+          "mas-outsourcing-banks",
+          5
+        ],
+        [
+          "mas-faq-cyber-hygiene",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "q05",
+      "question": "When did FSM-N05 take effect?",
+      "gold": [
+        [
+          "mas-fsm-n05",
+          3
+        ]
+      ],
+      "got": [
+        [
+          "mas-fsm-n05",
+          1
+        ],
+        [
+          "mas-faq-cyber-hygiene",
+          1
+        ],
+        [
+          "mas-fsm-n06",
+          1
+        ],
+        [
+          "mas-ai-rm-guidelines",
+          1
+        ],
+        [
+          "mas-outsourcing-banks",
+          4
+        ]
+      ]
+    },
+    {
+      "id": "q07",
+      "question": "How often must banks submit the outsourcing register to MAS under Notice 658?",
+      "gold": [
+        [
+          "mas-notice-658",
+          5
+        ]
+      ],
+      "got": [
+        [
+          "mas-faq-notice-658-1121",
+          10
+        ],
+        [
+          "mas-faq-notice-658-1121",
+          9
+        ],
+        [
+          "mas-notice-658",
+          1
+        ],
+        [
+          "mas-faq-notice-658-1121",
+          3
+        ],
+        [
+          "mas-faq-notice-658-1121",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "q10",
+      "question": "What is the effective date of FSM-N06?",
+      "gold": [
+        [
+          "mas-fsm-n06",
+          4
+        ]
+      ],
+      "got": [
+        [
+          "mas-faq-cyber-hygiene",
+          1
+        ],
+        [
+          "mas-ai-rm-guidelines",
+          1
+        ],
+        [
+          "mas-fsm-n06",
+          1
+        ],
+        [
+          "mas-fsm-n05",
+          1
+        ],
+        [
+          "mas-faq-notice-658-1121",
+          10
+        ]
+      ]
+    },
+    {
+      "id": "q12",
+      "question": "For which accounts does FSM-N06 require multi-factor authentication?",
+      "gold": [
+        [
+          "mas-fsm-n06",
+          4
+        ]
+      ],
+      "got": [
+        [
+          "mas-faq-cyber-hygiene",
+          2
+        ],
+        [
+          "mas-trm-guidelines",
+          34
+        ],
+        [
+          "mas-faq-cyber-hygiene",
+          1
+        ],
+        [
+          "mas-trm-guidelines",
+          50
+        ],
+        [
+          "mas-trm-guidelines",
+          51
+        ]
+      ]
+    },
+    {
+      "id": "q17",
+      "question": "How do Notice 658 and the Outsourcing Guidelines together address a bank\u00e2\u20ac\u2122s responsibility when it outsources a service to a provider and that provider uses a subcontractor?",
+      "gold": [
+        [
+          "mas-notice-658",
+          8
+        ],
+        [
+          "mas-outsourcing-banks",
+          3
+        ],
+        [
+          "mas-outsourcing-banks",
+          13
+        ]
+      ],
+      "got": [
+        [
+          "mas-faq-notice-658-1121",
+          2
+        ],
+        [
+          "mas-outsourcing-banks",
+          18
+        ],
+        [
+          "mas-faq-notice-658-1121",
+          12
+        ],
+        [
+          "mas-faq-notice-658-1121",
+          5
+        ],
+        [
+          "mas-outsourcing-banks",
+          14
+        ]
+      ]
+    },
+    {
+      "id": "q23",
+      "question": "How should an FI handle a high-risk AI use case if the AI service fails or behaves unexpectedly?",
+      "gold": [
+        [
+          "mas-ai-rm-guidelines",
+          17
+        ]
+      ],
+      "got": [
+        [
+          "mas-ai-rm-guidelines",
+          26
+        ],
+        [
+          "mas-ai-rm-guidelines",
+          28
+        ],
+        [
+          "mas-ai-rm-guidelines",
+          13
+        ],
+        [
+          "mas-ai-rm-guidelines",
+          21
+        ],
+        [
+          "mas-ai-rm-guidelines",
+          23
+        ]
+      ]
+    },
+    {
+      "id": "q34",
+      "question": "Can a bank just let a vendor pass customer data to another company as part of a material outsourced service?",
+      "gold": [
+        [
+          "mas-notice-658",
+          8
+        ]
+      ],
+      "got": [
+        [
+          "mas-faq-notice-658-1121",
+          5
+        ],
+        [
+          "mas-notice-658",
+          10
+        ],
+        [
+          "mas-notice-658",
+          13
+        ],
+        [
+          "mas-notice-658",
+          11
+        ],
+        [
+          "mas-faq-notice-658-1121",
+          4
+        ]
+      ]
+    }
+  ]
 }

@@ -29,13 +29,16 @@ I built RegLens to explore a practical question: **how do you know a RAG system 
 
 ## Results
 
-| Version | Change | Recall@5 | Correctness | Refusal acc. |
-|---|---|---|---|---|
-| v0 | Naive baseline | | | |
-| v1 | Structure-aware chunking | | | |
-| v2 | + Hybrid search | | | |
-| v3 | + Reranker | | | |
-| v4 | + Strict grounding prompt | | | |
+| Version | Change | Recall@5 | MRR | Correctness | Refusal acc. |
+|---|---|---|---|---|---|
+| v0 | Naive baseline | 0.724 | 0.523 | | |
+| v1 | + Document title in every chunk | 0.897 | 0.658 | | |
+| v2 | + Structure-aware chunking | | | | |
+| v3 | + Hybrid search | | | | |
+| v4 | + Reranker | | | | |
+| v5 | + Strict grounding prompt | | | | |
+
+Dev split (29 answerable questions); retrieval metrics from `--no-llm` runs.
 
 Full results, failed experiments, and known failures are in [`docs/results.md`](docs/results.md).
 

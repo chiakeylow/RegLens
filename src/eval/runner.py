@@ -25,6 +25,22 @@ def gold_pages(row: dict) -> set[tuple[str, int]]:
     return {(e["doc"], e["page"]) for e in row["evidence"]}
 
 
+def find_misses(
+    rows: list[dict],
+    ranked: list[list[tuple[str, int]]],
+    gold: list[set[tuple[str, int]]],
+) -> list[dict]:
+    """Return questions whose gold pages are all absent from the retrieved results.
+
+    These are the failures to read by hand: the LLM cannot answer them whatever it does.
+    """
+    return [
+        {"id": r["id"], "question": r["question"], "gold": sorted(g), "got": ranks}
+        for r, ranks, g in zip(rows, ranked, gold, strict=True)
+        if not g & set(ranks)
+    ]
+
+
 def eval_retrieval(rows: list[dict], k: int = 5) -> dict:
     answerable = [r for r in rows if r["answerable"]]
     ranked, gold = [], []
@@ -36,6 +52,7 @@ def eval_retrieval(rows: list[dict], k: int = 5) -> dict:
         "n_answerable": len(answerable),
         f"recall@{k}": recall_at_k(ranked, gold, k),
         "mrr": mrr(ranked, gold, k),
+        "misses": find_misses(answerable, ranked, gold),
     }
 
 
@@ -86,8 +103,14 @@ def main() -> None:
     (RESULTS_DIR / f"{args.version}-{args.split}.json").write_text(json.dumps(report, indent=2))
 
     for key, value in report.items():
-        if key != "outputs":
+        if key not in ("outputs", "misses"):
             print(f"{key:20} {round(value, 3) if isinstance(value, float) else value}")
+
+    print(f"\nRetrieval misses ({len(report['misses'])}):")
+    for miss in report["misses"]:
+        print(f"  {miss['id']}: {miss['question']}")
+        print(f"    gold: {miss['gold']}")
+        print(f"    got:  {miss['got']}")
 
 
 if __name__ == "__main__":

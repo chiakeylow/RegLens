@@ -6,8 +6,9 @@ import chromadb
 from chromadb.errors import NotFoundError
 from sentence_transformers import SentenceTransformer
 
+from src.config import get_settings
+
 CHROMA_PATH = Path("chroma_db")
-COLLECTION = "reglens_v0"
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
 
 _model = SentenceTransformer(MODEL_NAME)
@@ -19,13 +20,14 @@ def embed(texts: list[str]) -> list[list[float]]:
 
 def get_collection(reset: bool = False):
     client = chromadb.PersistentClient(path=str(CHROMA_PATH))
+    collection = get_settings().chroma_collection
     if reset:
         try:
-            client.delete_collection(COLLECTION)
+            client.delete_collection(collection)
         except NotFoundError:  # collection didn't exist yet
             pass
     return client.get_or_create_collection(
-        name=COLLECTION,
+        name=collection,
         configuration={"hnsw": {"space": "cosine"}},
     )
 
