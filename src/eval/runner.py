@@ -15,8 +15,13 @@ GOLDEN = Path("data/eval/golden.jsonl")
 RESULTS_DIR = Path("docs/results")
 
 
-def load_golden(split: str) -> list[dict]:
-    rows = [json.loads(line) for line in GOLDEN.read_text().splitlines() if line.strip()]
+def load_golden(split: str, path: Path = GOLDEN) -> list[dict]:
+    """Return the golden rows for one split.
+
+    The file is read as UTF-8 explicitly: the Windows default (cp1252) garbles curly quotes.
+    """
+    text = path.read_text(encoding="utf-8")
+    rows = [json.loads(line) for line in text.splitlines() if line.strip()]
     return [r for r in rows if r["split"] == split]
 
 

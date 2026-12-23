@@ -15,12 +15,14 @@ Raw reports: `docs/results/<version>-<split>.json`.
 |---|---|---|---|---|
 | v0 | Naive baseline | 0.724 | 0.523 | 8 |
 | v1 | + Document title in every chunk | 0.897 | 0.658 | 3 |
-| v2 | + Cross-encoder reranker (20 → 5) | 0.897 | 0.745 | 3 |
+| v2 | + Cross-encoder reranker (20 → 5) | 0.897 | 0.743 | 3 |
 
-Known issue affecting all runs so far: `load_golden` reads `golden.jsonl` without
-`encoding="utf-8"`, so on Windows curly quotes in questions are garbled (for example q17,
-q37). All versions share it, so they are comparable with each other; it will be fixed as its
-own change and the affected runs re-scored.
+**Eval fix, 2026-12-23 (re-scored):** `load_golden` read `golden.jsonl` without
+`encoding="utf-8"`, so on Windows the curly apostrophe in four dev questions (q17, q32, q37,
+q45) was garbled into three characters before search. It now reads UTF-8 and v0-v2 were
+re-run with their original settings. v0 and v1 are unchanged; v2 MRR moved from 0.745 to
+0.743 (one question's rank shifted slightly). The same questions are missed. The numbers in
+this file are the re-scored ones.
 
 ## v0: naive baseline
 
@@ -82,7 +84,7 @@ hybrid search or query rewriting rather than more chunk metadata.
 - **Config:** `RERANK_ENABLED=true`, `RERANK_MODEL=BAAI/bge-reranker-base`,
   `RERANK_CANDIDATES=20`. Reproduce v1 with `RERANK_ENABLED=false`.
 - **Command:** `uv run python -m src.eval.runner --version v2 --no-llm`
-- **Result:** Recall@5 **0.897** (26/29, unchanged), MRR **0.745** (+0.087).
+- **Result:** Recall@5 **0.897** (26/29, unchanged), MRR **0.743** (+0.085).
 - **Cost:** retrieval median **8.1 s** per question on CPU (v1: 0.04 s). This is the main
   trade-off on this machine.
 - **LLM stage:** not run yet.
