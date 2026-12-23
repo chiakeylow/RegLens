@@ -56,6 +56,29 @@ Then open the API docs at http://localhost:8000/docs.
 
 Source PDFs are not included. See [`data/raw/SOURCES.md`](data/raw/SOURCES.md) for the list, URLs, and download script.
 
+### Local setup
+
+Requires [uv](https://docs.astral.sh/uv/). Run every command from the repo root, because data paths are relative.
+
+```bash
+uv sync                                   # install Python 3.12 and dependencies
+cp .env.example .env                      # add your API key (PowerShell: Copy-Item .env.example .env)
+
+uv run pytest -q                          # run unit tests (no network)
+
+uv run python -m src.ingest.download      # download source PDFs to data/raw/pdfs/
+uv run python -m src.ingest.build_index   # parse, chunk and embed PDFs into ./chroma_db
+
+uv run python -m src.main                 # ask a sample question (needs the index and API key)
+
+uv run uvicorn src.api.main:app --reload  # start the API at http://localhost:8000/docs
+```
+
+`download` prints the page count and SHA-256 of each PDF; compare them with the download log in
+[`data/raw/SOURCES.md`](data/raw/SOURCES.md). `build_index` stops with an error if any PDF is
+missing, and rebuilds the collection from scratch on every run. The first run downloads the
+embedding model from Hugging Face.
+
 ## Learn more
 
 - [Architecture and design decisions](docs/architecture.md)

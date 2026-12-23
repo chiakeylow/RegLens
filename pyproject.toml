@@ -36,3 +36,9 @@ dev = [
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
+
+
+[project.scripts]
+reglens-download = "src.ingest.download:main"
+reglens-build    = "src.ingest.build_index:main"
+reglens-eval     = "src.eval.runner:main"

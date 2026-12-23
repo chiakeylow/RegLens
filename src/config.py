@@ -27,6 +27,8 @@ PROVIDERS: dict[str, ProviderProfile] = {
     "ollama": ProviderProfile(  # local Qwen, no key needed
         base_url="http://localhost:11434/v1",
         key_field=None,
+        # Qwen3.x thinks by default; on CPU that multiplies latency for no grounding benefit.
+        extra_body={"reasoning_effort": "none"},
     ),
 }
 

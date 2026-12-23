@@ -1,0 +1,8 @@
+{
+  "version": "v0",
+  "split": "dev",
+  "n_questions": 36,
+  "n_answerable": 29,
+  "recall@5": 0.7241379310344828,
+  "mrr": 0.5229885057471264
+}
