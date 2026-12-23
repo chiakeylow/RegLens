@@ -8,7 +8,7 @@ from openai import APIError, APITimeoutError
 from src.api.schemas import AskRequest, AskResponse, Citation
 from src.generation.answer import SYSTEM, build_user_prompt
 from src.generation.llm import LLMClient
-from src.retrieval.index import search
+from src.retrieval.pipeline import retrieve
 
 
 @asynccontextmanager
@@ -31,8 +31,8 @@ async def healthz() -> dict[str, str]:
 
 @app.post("/ask", response_model=AskResponse)
 async def ask(body: AskRequest, llm: Annotated[LLMClient, Depends(get_llm)]) -> AskResponse:
-    # search() is blocking (embedding + database), so run it in a worker thread
-    hits = await asyncio.to_thread(search, body.question, body.k)
+    # retrieve() is blocking (embedding, database, reranker), so run it in a worker thread
+    hits = await asyncio.to_thread(retrieve, body.question, body.k)
     print(hits)
     try:
         result = await llm.complete(SYSTEM, build_user_prompt(body.question, hits))

@@ -33,9 +33,9 @@ I built RegLens to explore a practical question: **how do you know a RAG system 
 |---|---|---|---|---|---|
 | v0 | Naive baseline | 0.724 | 0.523 | | |
 | v1 | + Document title in every chunk | 0.897 | 0.658 | | |
-| v2 | + Structure-aware chunking | | | | |
-| v3 | + Hybrid search | | | | |
-| v4 | + Reranker | | | | |
+| v2 | + Cross-encoder reranker (20 → 5) | 0.897 | 0.745 | | |
+| v3 | + Structure-aware chunking | | | | |
+| v4 | + Hybrid search | | | | |
 | v5 | + Strict grounding prompt | | | | |
 
 Dev split (29 answerable questions); retrieval metrics from `--no-llm` runs.

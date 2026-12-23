@@ -46,6 +46,11 @@ class Settings(BaseSettings):
     chroma_collection: str = "reglens_v1"
     chunk_title_prefix: bool = True  # v1: start every chunk with "[doc_id] title"
 
+    # Search experiments: these change ranking only, so no index rebuild is needed.
+    rerank_enabled: bool = True  # v2: re-order vector candidates with a cross-encoder
+    rerank_model: str = "BAAI/bge-reranker-base"
+    rerank_candidates: int = 20  # vector hits fetched before reranking down to k
+
     deepseek_api_key: str | None = None
     openai_api_key: str | None = None
     dashscope_api_key: str | None = None

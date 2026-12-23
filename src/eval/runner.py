@@ -9,7 +9,7 @@ from pathlib import Path
 from src.eval.metrics import mrr, percentile, recall_at_k
 from src.generation.answer import SYSTEM, build_user_prompt
 from src.generation.llm import LLMClient
-from src.retrieval.index import search
+from src.retrieval.pipeline import retrieve
 
 GOLDEN = Path("data/eval/golden.jsonl")
 RESULTS_DIR = Path("docs/results")
@@ -45,7 +45,7 @@ def eval_retrieval(rows: list[dict], k: int = 5) -> dict:
     answerable = [r for r in rows if r["answerable"]]
     ranked, gold = [], []
     for r in answerable:
-        hits = search(r["question"], k)
+        hits = retrieve(r["question"], k)
         ranked.append([(h["doc_id"], h["page"]) for h in hits])
         gold.append(gold_pages(r))
     return {
@@ -61,7 +61,7 @@ async def eval_answers(rows: list[dict], k: int = 5) -> dict:
     latencies, tokens, outputs = [], 0, []
     for r in rows:
         start = time.perf_counter()
-        hits = search(r["question"], k)
+        hits = retrieve(r["question"], k)
         result = await llm.complete(SYSTEM, build_user_prompt(r["question"], hits))
         latencies.append(time.perf_counter() - start)
         tokens += result.prompt_tokens + result.completion_tokens
