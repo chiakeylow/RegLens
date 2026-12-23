@@ -1,0 +1,74 @@
+{
+  "version": "v3",
+  "split": "dev",
+  "n_questions": 36,
+  "n_answerable": 29,
+  "recall@5": 0.9310344827586207,
+  "mrr": 0.7540229885057471,
+  "misses": [
+    {
+      "id": "q14",
+      "question": "What date appears on the MAS Technology Risk Management Guidelines?",
+      "gold": [
+        [
+          "mas-trm-guidelines",
+          1
+        ]
+      ],
+      "got": [
+        [
+          "mas-trm-guidelines",
+          5
+        ],
+        [
+          "mas-trm-guidelines",
+          6
+        ],
+        [
+          "mas-ai-rm-guidelines",
+          7
+        ],
+        [
+          "mas-fsm-n05",
+          1
+        ],
+        [
+          "mas-trm-guidelines",
+          48
+        ]
+      ]
+    },
+    {
+      "id": "q34",
+      "question": "Can a bank just let a vendor pass customer data to another company as part of a material outsourced service?",
+      "gold": [
+        [
+          "mas-notice-658",
+          8
+        ]
+      ],
+      "got": [
+        [
+          "mas-outsourcing-banks",
+          22
+        ],
+        [
+          "mas-faq-notice-658-1121",
+          4
+        ],
+        [
+          "mas-notice-658",
+          13
+        ],
+        [
+          "mas-notice-658",
+          10
+        ],
+        [
+          "mas-notice-658",
+          13
+        ]
+      ]
+    }
+  ]
+}

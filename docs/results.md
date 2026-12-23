@@ -16,6 +16,8 @@ Raw reports: `docs/results/<version>-<split>.json`.
 | v0 | Naive baseline | 0.724 | 0.523 | 8 |
 | v1 | + Document title in every chunk | 0.897 | 0.658 | 3 |
 | v2 | + Cross-encoder reranker (20 → 5) | 0.897 | 0.743 | 3 |
+| v3 | + Numbered-paragraph chunking (≤250 tokens) | 0.931 | 0.754 | 2 |
+| v4 | + One chunk per page in the top 5 | 0.931 | 0.761 | 2 |
 
 **Eval fix, 2026-12-23 (re-scored):** `load_golden` read `golden.jsonl` without
 `encoding="utf-8"`, so on Windows the curly apostrophe in four dev questions (q17, q32, q37,
@@ -106,3 +108,78 @@ page is a candidate future change.
 
 **Decision:** keep the reranker for answer quality, but the 8 s cost matters on CPU. Options to
 test separately: fewer candidates (10) or a smaller reranker model.
+
+## v3: numbered-paragraph chunking
+
+- **Date:** 2026-12-23
+- **Change (one thing):** within each page, text is split before every numbered-paragraph
+  line (`6.`, `6.1`, `3.10.1 ...`), then consecutive paragraphs are merged up to 250 tokens
+  (title line included) so a heading stays with its first paragraph. Oversized paragraphs are
+  split with the fixed-size chunker. Pages with no numbered lines (the FAQs) keep fixed
+  500-token chunks. Chunks still never cross a page. Title prefix and reranker as in v2.
+- **Why:** v1/v2 chunks were whole pages (median 416 tokens); TRM chunks held 8 numbered
+  paragraphs on average, so their embeddings blended several topics. q34's gold page was
+  vector rank 21, just outside the reranker's 20 candidates.
+- **Config:** `CHUNK_STRATEGY=paragraph`, `CHUNK_MAX_TOKENS=250`,
+  `CHROMA_COLLECTION=reglens_v3` (399 chunks, median 199 tokens; v1 index: 213 chunks).
+  Reproduce v2 with `CHUNK_STRATEGY=fixed CHROMA_COLLECTION=reglens_v1`.
+- **Command:** `uv run python -m src.ingest.build_index` then
+  `uv run python -m src.eval.runner --version v3 --no-llm`
+- **Result:** Recall@5 **0.931** (27/29, +1 question), MRR **0.754** (+0.011, within noise).
+- **Cost:** reranker retrieval median **6.2 s** per question (v2: 8.1 s), because chunks are
+  shorter.
+- **LLM stage:** not run yet.
+
+### What changed
+
+| ID | v2 | v3 | Note |
+|---|---|---|---|
+| q37 | miss | hit | Section 3.10 "Outsourcing outside Singapore" is now a focused chunk. |
+| q34 | miss | miss | Gold page moved from vector rank 21 to 14, so the reranker now sees it, but does not rank it into the top 5. Packing merged §5.6 (third-party reliance) with §6/§6.1 (sub-contracting) because together they fit in 250 tokens, so the chunk is smaller but still mixed. |
+| q14 | miss | miss | Parsing problem (cover-page date not extracted); chunking cannot fix it. |
+
+### Diagnostics (not separate versions)
+
+| Measurement | Value | Meaning |
+|---|---|---|
+| v3 index, vector search only (no reranker) | Recall@5 0.897, MRR 0.698 | v1 index vector-only: 0.897 / 0.658. Smaller chunks improve vector ranking on their own. |
+| Questions with the same page twice in the top 5 | **20 / 29** | Average 4.07 distinct pages out of 5. The risk predicted in the plan is real: duplicate chunks of one page waste slots. |
+
+**Takeaway:** a modest gain (one question; MRR change is noise). The clearest next step is to
+de-duplicate results by page, so the top 5 holds five different pages. Merging across
+section boundaries (q34) and cover-page parsing (q14) remain open.
+
+## v4: one chunk per page in the top 5
+
+- **Date:** 2026-12-23
+- **Change (one thing):** after reranking all 20 candidates, keep only the highest-ranked
+  chunk of each `(doc_id, page)` and return the top 5 distinct pages. Index unchanged
+  (`reglens_v3`), no extra model calls.
+- **Why:** in v3, 20 of 29 questions had the same page twice in the top 5 (4.07 distinct
+  pages on average), so duplicates pushed other pages out.
+- **Config:** `DEDUPE_PAGES=true`. Reproduce v3 with `DEDUPE_PAGES=false` (checked: gives
+  0.931 / 0.754 exactly, so the pipeline refactor did not change v3 behaviour).
+- **Command:** `uv run python -m src.eval.runner --version v4 --no-llm`
+- **Result:** Recall@5 **0.931** (27/29, unchanged), MRR **0.761** (+0.007, within noise).
+  Distinct pages in the top 5: **5.0** for every question (v3: 4.07).
+- **Cost:** none measurable; de-duplication is a loop over 20 hits.
+- **LLM stage:** not run yet.
+
+### What changed
+
+No question changed between hit and miss. MRR rose slightly because removing duplicates
+above a gold page moves it up. By construction this change cannot lower Recall@5 or MRR on
+page-level gold labels, so a gain was expected; it was small.
+
+| ID | v3 | v4 | Note |
+|---|---|---|---|
+| q34 | miss | miss | After reranking, the gold page is 8th of 16 distinct pages. Freed slots go to pages 6 and 7, not to it: the reranker does not rate the mixed §5.6/§6.1 chunk highly. |
+| q14 | miss | miss | Parsing problem (cover-page date not extracted). |
+
+**Takeaway:** the remaining retrieval misses are not caused by wasted slots. They need
+better text (q14: parsing) or better matching of casual wording (q34: query rewriting, or
+not merging separate numbered sections into one chunk). Retrieval is now at 27/29, so answer
+quality (the LLM stage) is the bigger unknown.
+
+A caveat the retrieval metrics cannot show: when a page had two relevant chunks, the LLM now
+sees only the better one. Whether that loses useful context is a question for the LLM eval.

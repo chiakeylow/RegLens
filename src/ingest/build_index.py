@@ -42,14 +42,20 @@ def build() -> None:
 
     settings = get_settings()
     titles = {s.id: s.title for s in sources} if settings.chunk_title_prefix else None
-    chunks = chunk_pages(all_pages, titles=titles)
+    chunks = chunk_pages(
+        all_pages,
+        titles=titles,
+        strategy=settings.chunk_strategy,
+        max_tokens=settings.chunk_max_tokens,
+    )
     build_index(chunks)
     logger.info(
-        "Indexed %d chunks from %d documents into %s (title prefix: %s)",
+        "Indexed %d chunks from %d documents into %s (title prefix: %s, strategy: %s)",
         len(chunks),
         len(sources),
         settings.chroma_collection,
         settings.chunk_title_prefix,
+        settings.chunk_strategy,
     )
 
 

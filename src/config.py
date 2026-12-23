@@ -1,5 +1,12 @@
+from enum import StrEnum
+
 from pydantic import BaseModel
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class ChunkStrategy(StrEnum):
+    FIXED = "fixed"  # fixed-size token windows within each page (v0-v2)
+    PARAGRAPH = "paragraph"  # split at numbered paragraphs, then pack up to max tokens (v3)
 
 
 class ProviderProfile(BaseModel):
@@ -43,13 +50,16 @@ class Settings(BaseSettings):
     llm_max_retries: int = 3
 
     # Index experiments: change these with a new collection name and an eval entry.
-    chroma_collection: str = "reglens_v1"
+    chroma_collection: str = "reglens_v3"
     chunk_title_prefix: bool = True  # v1: start every chunk with "[doc_id] title"
+    chunk_strategy: ChunkStrategy = ChunkStrategy.PARAGRAPH  # v3: split at numbered paragraphs
+    chunk_max_tokens: int = 250  # paragraph strategy only; fixed strategy uses 500
 
     # Search experiments: these change ranking only, so no index rebuild is needed.
     rerank_enabled: bool = True  # v2: re-order vector candidates with a cross-encoder
     rerank_model: str = "BAAI/bge-reranker-base"
-    rerank_candidates: int = 20  # vector hits fetched before reranking down to k
+    rerank_candidates: int = 20  # vector hits fetched before reranking/de-duplicating to k
+    dedupe_pages: bool = True  # v4: keep only the best chunk of each page in the top k
 
     deepseek_api_key: str | None = None
     openai_api_key: str | None = None
